@@ -1,0 +1,23 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+
+# Local data with pairing info
+backend/data/pairs.json
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Learner private profile
+devpost/learner-profile.md

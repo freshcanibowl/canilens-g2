@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaniLens — PRD</title>
+<style>
+  :root{
+    --bg:#0a0f0a; --panel:#101810; --ink:#d7e8d7; --dim:#7fa07f;
+    --green:#4ade80; --line:#1f2e1f; --amber:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;padding:2rem}
+  main{max-width:880px;margin:0 auto}
+  h1{font-size:1.9rem;letter-spacing:.02em;color:var(--green)}
+  h2{color:var(--green);font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.8rem;color:var(--dim);margin:.5rem .5rem 1.5rem 0}
+  p{margin:.4rem 0}
+  ol,ul{margin:.4rem 0 .4rem 1.4rem}
+  li{margin:.3rem 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0}
+  details{border:1px solid var(--line);border-radius:10px;margin:.5rem 0;background:var(--panel)}
+  summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;color:var(--green)}
+  details>div{padding:0 1rem 1rem}
+  .cut li::marker{content:"✕ ";color:var(--amber)}
+  .defer li::marker{content:"→ ";color:var(--dim)}
+  .mock{background:#000;border:2px solid var(--green);border-radius:14px;color:var(--green);font-family:ui-monospace,Consolas,monospace;padding:1.2rem;max-width:420px;margin:.6rem auto;text-align:center}
+  .mock .big{font-size:1.8rem;font-weight:800;letter-spacing:.05em}
+  .mock .mid{font-size:1rem;margin-top:.5rem}
+  .mock .hint{font-size:.75rem;color:var(--dim);margin-top:1rem}
+  .mock .pulse{animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+  text{fill:var(--ink);font-family:inherit}
+  .t-green{fill:var(--green)} .t-dim{fill:var(--dim)}
+  @media print{body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <h1>CaniLens — Product Requirements</h1>
+  <span class="tag">status: approved</span>
+  <span class="tag">glasses card ≤ 12 words</span>
+  <span class="tag">loop &lt; 10 s</span>
+
+  <p><strong>One line:</strong> a G2 glasses app for dog and cat owners that turns a spoken description of their pet's behavior into a one-glance AI interpretation on the glasses, mirrored by a Telegram bot companion (tips, knowledge cards, daily briefing).</p>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 760 240" width="100%" role="img" aria-label="Core journey diagram">
+      <defs><marker id="a2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4ade80"/></marker></defs>
+      <g font-size="13">
+        <rect x="15" y="95" width="115" height="60" rx="10" fill="#101810" stroke="#1f2e1f"/>
+        <text x="72" y="120" text-anchor="middle" class="t-green" font-weight="bold">Pair once</text>
+        <text x="72" y="138" text-anchor="middle" font-size="11">bot code → login page</text>
+        <rect x="165" y="95" width="115" height="60" rx="10" fill="#101810" stroke="#1f2e1f"/>
+        <text x="222" y="120" text-anchor="middle" class="t-green" font-weight="bold">Idle</text>
+        <text x="222" y="138" text-anchor="middle" font-size="11">"Describe your pet…"</text>
+        <rect x="315" y="95" width="115" height="60" rx="10" fill="#101810" stroke="#1f2e1f"/>
+        <text x="372" y="120" text-anchor="middle" class="t-green pulse" font-weight="bold">Listening</text>
+        <text x="372" y="138" text-anchor="middle" font-size="11">tap → speak → release</text>
+        <rect x="465" y="95" width="130" height="60" rx="10" fill="#101810" stroke="#1f2e1f"/>
+        <text x="530" y="120" text-anchor="middle" class="t-green" font-weight="bold">Card</text>
+        <text x="530" y="138" text-anchor="middle" font-size="11">state + action + hint</text>
+        <rect x="630" y="95" width="115" height="60" rx="10" fill="#101810" stroke="#1f2e1f"/>
+        <text x="687" y="120" text-anchor="middle" class="t-green" font-weight="bold">Telegram</text>
+        <text x="687" y="138" text-anchor="middle" font-size="11">tip + knowledge card</text>
+        <line x1="130" y1="125" x2="162" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="280" y1="125" x2="312" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="430" y1="125" x2="462" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="595" y1="125" x2="627" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+        <path d="M 530 158 L 530 205 L 372 205 L 372 158" fill="none" stroke="#7fa07f" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+        <text x="420" y="222" text-anchor="middle" font-size="11" class="t-dim">follow-up: card updates in place</text>
+      </g>
+    </svg>
+  </div>
+
+  <h2>The Core Journey</h2>
+  <ol>
+    <li><strong>Pair once:</strong> Telegram bot gives a 6-character code; enter it on the browser login page (outside the WebView).</li>
+    <li><strong>Idle:</strong> glasses show <em>"Describe your pet…"</em> + <em>tap to talk</em> hint.</li>
+    <li><strong>Listen:</strong> tap the touch control, speak the behavior, audio streams to backend STT.</li>
+    <li><strong>Card:</strong> within seconds, glasses show state word + action + hint; Telegram gets tip + knowledge card.</li>
+    <li><strong>Follow up:</strong> tap and speak again; the card updates in place with conversation context.</li>
+  </ol>
+
+  <h2>The Card (glasses screen)</h2>
+  <div class="mock">
+    <div class="big">ANXIOUS</div>
+    <div class="mid">Try a short walk</div>
+    <div class="hint">tap to ask more</div>
+  </div>
+  <p style="text-align:center;color:var(--dim);font-size:.85rem">Also: <em>Listening…</em> (pulse) and <em>Didn't catch that — try again</em> states.</p>
+
+  <h2>Telegram Companion</h2>
+  <div class="panel">
+    <ul>
+      <li>Every interpretation → message with tip + 2–3 sentence knowledge card (<em>"why dogs pace…"</em>).</li>
+      <li>Chat replies answered in the same interpreter voice (same LLM).</li>
+      <li><code>/briefing</code> → short curated daily pet-care briefing.</li>
+    </ul>
+  </div>
+
+  <details open><summary>States &amp; Boundaries</summary><div><ul>
+    <li><strong>First use:</strong> login page asks for pairing code; glasses idle screen works even unpaired (Telegram push silently skipped).</li>
+    <li><strong>STT failure/silence:</strong> <em>Didn't catch that — try again</em>; no Telegram push.</li>
+    <li><strong>Unparseable AI answer:</strong> fallback card — <em>Unsure — give your pet space and watch</em>.</li>
+    <li><strong>Telegram down:</strong> glasses loop unaffected; failure logged only.</li>
+    <li><strong>Persistence:</strong> none in the PoC — no history, no pet profile.</li>
+    <li><strong>Boundary:</strong> no medical/vet/financial advice; nothing shown when the user switches away.</li>
+  </ul></div></details>
+
+  <details><summary>What We're Building (PoC)</summary><div><ol>
+    <li>Even Hub web app (official template): idle, tap-to-talk, card, in-place follow-up, error line.</li>
+    <li>Node backend: STT, OpenRouter interpretation, Telegram bot (push, replies, /briefing), pairing codes.</li>
+    <li>Plain browser login page for pairing.</li>
+    <li>app.json whitelist (backend only); keys server-side.</li>
+    <li>README + ≤3-min simulator demo video script.</li>
+  </ol></div></details>
+
+  <details><summary>Deferred from PoC</summary><div><ul class="defer">
+    <li>Pet profile / behavior memory</li>
+    <li>Live news feed wiring (briefing is curated for now)</li>
+    <li>Multi-pet support</li>
+    <li>Scheduled morning briefing push</li>
+  </ul></div></details>
+
+  <details><summary>Non-Goals</summary><div><ul class="cut">
+    <li>Sensor/camera/hardware on the pet — no camera on G2; budget</li>
+    <li>Google sign-in / OAuth in WebView — doesn't work; pairing code</li>
+    <li>Glasses dashboards/history/settings — one-glance rule</li>
+    <li>Financial features — money-safety rules</li>
+    <li>API keys in the app — backend-routed only</li>
+  </ul></div></details>
+
+  <details><summary>Product Decisions &amp; Assumptions</summary><div><ul>
+    <li><strong>Decision:</strong> owner describes, AI interprets; OpenRouter single LLM (from scope).</li>
+    <li><strong>Assumed defaults</strong> (questions unanswered — flagged for your review): tap-to-talk idle; card = state + action + hint; Telegram = on-event + /briefing; STT retry + safe fallback, Telegram failures silent.</li>
+    <li><strong>Open (spec decides):</strong> webhook vs polling bot; Whisper API vs local STT.</li>
+  </ul></div></details>
+
+  <p style="margin-top:2rem;color:var(--dim);font-size:.85rem">Canonical doc: devpost/prd.md · Next: 4-spec</p>
+</main>
+</body>
+</html>

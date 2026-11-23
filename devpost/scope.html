@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaniLens — Scope</title>
+<style>
+  :root{
+    --bg:#0a0f0a; --panel:#101810; --ink:#d7e8d7; --dim:#7fa07f;
+    --green:#4ade80; --line:#1f2e1f; --amber:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;padding:2rem}
+  main{max-width:880px;margin:0 auto}
+  h1{font-size:1.9rem;letter-spacing:.02em;color:var(--green)}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.8rem;color:var(--dim);margin:.5rem .5rem 1.5rem 0}
+  h2{color:var(--green);font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+  p{margin:.4rem 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0}
+  ul{margin:.4rem 0 .4rem 1.2rem}
+  li{margin:.25rem 0}
+  .cut li::marker{content:"✕ ";color:var(--amber)}
+  .later li::marker{content:"→ ";color:var(--dim)}
+  details{border:1px solid var(--line);border-radius:10px;margin:.5rem 0;background:var(--panel)}
+  summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;color:var(--green)}
+  details>div{padding:0 1rem 1rem}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+  text{fill:var(--ink);font-family:inherit}
+  .t-green{fill:var(--green)} .t-dim{fill:var(--dim)}
+  @media print{body{background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<main>
+  <h1>CaniLens</h1>
+  <span class="tag">status: approved</span>
+  <span class="tag">track: AI Assistants &amp; Work</span>
+  <span class="tag">hackathon: Even Realities G2 · DoraHacks</span>
+
+  <p><strong>One line:</strong> a G2 glasses app that turns the owner's spoken description of their pet's behavior into an instant AI interpretation of what the pet is feeling and what to do — one glance on the glasses, plus a Telegram bot companion that pushes tips and knowledge.</p>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 760 250" width="100%" role="img" aria-label="Core loop diagram">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+          <path d="M0,0 L10,4 L0,8 z" fill="#4ade80"/>
+        </marker>
+      </defs>
+      <rect x="20" y="90" width="150" height="70" rx="12" fill="#101810" stroke="#1f2e1f"/>
+      <text x="95" y="120" text-anchor="middle" class="t-green" font-weight="bold">Owner</text>
+      <text x="95" y="140" text-anchor="middle" text-anchor="middle" font-size="12">sees pet, speaks</text>
+
+      <rect x="220" y="90" width="170" height="70" rx="12" fill="#101810" stroke="#1f2e1f"/>
+      <text x="305" y="115" text-anchor="middle" class="t-green" font-weight="bold">Backend</text>
+      <text x="305" y="135" text-anchor="middle" font-size="12">STT → OpenRouter LLM</text>
+      <text x="305" y="150" text-anchor="middle" font-size="12">one-line interpretation</text>
+
+      <rect x="440" y="20" width="150" height="70" rx="12" fill="#101810" stroke="#1f2e1f"/>
+      <text x="515" y="45" text-anchor="middle" class="t-green" font-weight="bold">G2 glasses</text>
+      <text x="515" y="65" text-anchor="middle" font-size="12">"Anxious — try a walk"</text>
+      <text x="515" y="80" text-anchor="middle" font-size="12">one glance, green</text>
+
+      <rect x="440" y="160" width="150" height="70" rx="12" fill="#101810" stroke="#1f2e1f"/>
+      <text x="515" y="185" text-anchor="middle" class="t-green" font-weight="bold">Telegram bot</text>
+      <text x="515" y="205" text-anchor="middle" font-size="12">tip + knowledge card</text>
+      <text x="515" y="220" text-anchor="middle" font-size="12">pet-care news</text>
+
+      <line x1="170" y1="125" x2="215" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="390" y1="110" x2="435" y2="65" stroke="#4ade80" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="390" y1="140" x2="435" y2="185" stroke="#4ade80" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="515" y1="160" x2="515" y2="95" stroke="#7fa07f" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="560" y="130" font-size="11" class="t-dim">owner replies by voice or chat</text>
+    </svg>
+  </div>
+
+  <h2>The Unique Kernel</h2>
+  <p>An AI that translates everyday pet body language — described in the owner's own words, spoken mid-moment — into a plain, actionable one-line insight on the glasses within seconds. No sensor on the pet, no camera: <strong>the owner's eyes and voice are the sensors; the AI is the translator.</strong></p>
+
+  <h2>Who It's For</h2>
+  <p>A dog or cat owner who loves their pet but can't always read it — standing in the living room at 10pm thinking "why is my dog pacing and whining again?" Today they Google symptoms on their phone: slow, alarmist, eyes off the pet.</p>
+
+  <h2>The Core Loop</h2>
+  <div class="panel">
+    <ol>
+      <li>Owner speaks to the glasses: <em>"my dog is pacing and won't settle."</em></li>
+      <li>Mic audio → backend STT → OpenRouter prompt → distilled glanceable card.</li>
+      <li>Card on G2 display: <strong>"Anxious — try a short walk or a quiet spot."</strong></li>
+      <li>Telegram bot pushes the same tip + a knowledge card + curated pet news.</li>
+      <li>Owner follows up by voice or Telegram; next line appears on the glasses.</li>
+    </ol>
+  </div>
+
+  <h2>What "Working" Looks Like</h2>
+  <p>Demo video (≤3 min, Even Hub simulator): voice in → interpretation card on the glasses within seconds; Telegram bot has sent the matching tip. A voice follow-up produces a second glanceable card. <strong>Describe → understand → act, hands-free, in under 10 seconds.</strong></p>
+
+  <h2>Proof of Concept Boundary</h2>
+  <div class="panel">
+    <ul>
+      <li>Even Hub web app (official template) in simulator: mic voice input, one glanceable card screen, voice follow-up.</li>
+      <li>Node backend: STT endpoint, OpenRouter interpretation, Telegram bot, pairing-code sign-in (no Google OAuth in WebView).</li>
+      <li>app.json whitelists only our backend; API keys server-side only.</li>
+    </ul>
+  </div>
+
+  <details open><summary>Now (in the PoC)</summary><div><ul>
+    <li>Voice describe → AI interpretation card on glasses</li>
+    <li>Telegram bot: tip + knowledge card push, accepts replies</li>
+    <li>Pairing-code sign-in, backend-routed API calls</li>
+  </ul></div></details>
+
+  <details><summary>Later</summary><div><ul class="later">
+    <li>Persistent pet profile / memory for better interpretations</li>
+    <li>Multi-pet support</li>
+    <li>Vet-triage guidance with safety framing</li>
+    <li>Morning Telegram briefing digest to the glasses</li>
+  </ul></div></details>
+
+  <details><summary>Explicitly Cut</summary><div><ul class="cut">
+    <li><strong>Sensor/camera/hardware on the pet</strong> — G2 has no camera; blows the PoC budget and rules</li>
+    <li><strong>Google sign-in</strong> — doesn't work in the WebView</li>
+    <li><strong>Live streaming news feeds</strong> — curated/static cards first; wiring is Later</li>
+    <li><strong>On-glasses dashboards/history</strong> — violates one-glance design</li>
+  </ul></div></details>
+
+  <p style="margin-top:2rem;color:var(--dim);font-size:.85rem">Canonical doc: devpost/scope.md · Next: 3-prd</p>
+</main>
+</body>
+</html>
