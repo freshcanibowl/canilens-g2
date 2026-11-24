@@ -1,0 +1,31 @@
+{
+  "name": "CaniLens",
+  "chineseName": "CaniLens",
+  "description": "Speak what your pet is doing; get an instant AI body-language read on your glasses.",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0
+  },
+  "index": "index.html",
+  "dashboardCard": {
+    "title": "CaniLens",
+    "pages": ["Describe your pet"]
+  },
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Capture your voice to describe your pet's behavior"
+    },
+    {
+      "name": "network",
+      "desc": "Send voice recordings to the CaniLens backend for interpretation",
+      "whitelist": [
+        "http://localhost:5175",
+        "http://127.0.0.1:5175",
+        "http://10.141.198.198:5175",
+        "http://172.27.192.1:5175"
+      ]
+    }
+  ]
+}

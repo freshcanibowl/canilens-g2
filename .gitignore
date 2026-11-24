@@ -25,3 +25,6 @@ devpost/learner-profile.md
 # Local logs and test artifacts
 *.log
 backend/test.wav
+
+# Vite/simulator local logs
+glasses/vite.log

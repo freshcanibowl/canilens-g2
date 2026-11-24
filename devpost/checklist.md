@@ -39,7 +39,7 @@ Build mode: fast
   Learner check: Trigger an interpretation and check your Telegram chat for the tip + knowledge card; try /briefing and a chat reply.
   Commit: `Telegram push on interpret, briefing, chat replies`
 
-- [ ] **4. Glasses app shows cards and captures voice (kernel on-display)**
+- [x] **4. Glasses app shows cards and captures voice (kernel on-display)**
   Becomes usable: The simulator shows the idle card, tap starts/stops listening, spoken words become an interpretation card on the display.
   Why now: The kernel now lands where the user experiences it — the glasses display.
   PRD ref: `prd.md > Voice interpretation`, `prd.md > Screens and Layout`
@@ -81,5 +81,7 @@ Reflection: [pending]
 Activity mode: [pending]
 
 ## Revisions
+
+- Slice 4: SDK API surface differed from the research summary — the real bridge is `EvenAppBridge.getInstance()`/`waitForEvenAppBridge()` with `rebuildPageContainer` + `TextContainerProperty` (no `EvenHubBridge`, no `addTextPage`, `onEvenHubEvent` is a bridge method). `main.ts` was rewritten against the actual `.d.ts`; type-check and Vite build pass. Simulator visual run (tap → card) still needs a GUI session with the Even App/simulator host; recorded for final review.
 
 - Slice 1 committed with fallback-path proof only — no API keys available yet (`backend/.env` missing), so the real Whisper + OpenRouter call is unverified. The error/fallback path was verified: endpoint accepts PCM octet-stream, returns the safe `{state:"UNSURE",...}` card when upstream fails. Live-key verification is folded into the final review; the endpoint shape and route wiring are proven.
