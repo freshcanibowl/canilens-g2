@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaniLens — App Map</title>
+<style>
+  :root{--bg:#0a0f0a;--panel:#101810;--ink:#d7e8d7;--dim:#7fa07f;--green:#4ade80;--line:#1f2e1f;--amber:#fbbf24}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;padding:2rem}
+  main{max-width:900px;margin:0 auto}
+  h1{font-size:1.9rem;color:var(--green)}
+  h2{color:var(--green);font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.15rem .8rem;font-size:.8rem;color:var(--dim);margin:.5rem .5rem 1.5rem 0}
+  p{margin:.4rem 0}
+  ol,ul{margin:.4rem 0 .4rem 1.4rem}
+  li{margin:.3rem 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:.6rem 0}
+  code{background:#000;border:1px solid var(--line);border-radius:4px;padding:.1rem .35rem;font-size:.9em;color:var(--green)}
+  pre{background:#000;border:1px solid var(--line);border-radius:10px;padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:.6rem 0}
+  table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+  th{color:var(--green);background:var(--panel)}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+  text{fill:var(--ink);font-family:inherit}
+  .t-green{fill:var(--green)}.t-dim{fill:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <h1>CaniLens — App Map</h1>
+  <span class="tag">take-home guide</span>
+  <span class="tag">PoC complete</span>
+
+  <p><strong>One line:</strong> speak what your pet is doing → an AI card appears on the G2 glasses → Telegram mirrors the tip. The one reusable practice this project teaches: <strong>trace one user action through every layer before trusting any of them</strong>.</p>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 780 240" width="100%" role="img" aria-label="Data flow with file names">
+      <defs><marker id="am" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4ade80"/></marker></defs>
+      <g font-size="12">
+        <rect x="15" y="80" width="160" height="90" rx="12" fill="#101810" stroke="#4ade80"/>
+        <text x="95" y="105" text-anchor="middle" class="t-green" font-weight="bold">glasses/src/main.ts</text>
+        <text x="95" y="125" text-anchor="middle" font-size="11">tap → audioControl(true)</text>
+        <text x="95" y="141" text-anchor="middle" font-size="11">pcmChunks[] accumulate</text>
+        <text x="95" y="157" text-anchor="middle" font-size="11">fetch /api/interpret</text>
+        <rect x="235" y="80" width="170" height="90" rx="12" fill="#101810" stroke="#4ade80"/>
+        <text x="320" y="105" text-anchor="middle" class="t-green" font-weight="bold">backend/server.js</text>
+        <text x="320" y="125" text-anchor="middle" font-size="11">raw octet-stream → stt.js</text>
+        <text x="320" y="141" text-anchor="middle" font-size="11">interpret.js strict JSON</text>
+        <text x="320" y="157" text-anchor="middle" font-size="11">→ telegram.js push</text>
+        <rect x="465" y="15" width="140" height="60" rx="12" fill="#101810" stroke="#1f2e1f"/>
+        <text x="535" y="40" text-anchor="middle" class="t-green">Whisper</text>
+        <text x="535" y="58" text-anchor="middle" font-size="11">stt.js wraps WAV</text>
+        <rect x="465" y="95" width="140" height="60" rx="12" fill="#101810" stroke="#1f2e1f"/>
+        <text x="535" y="120" text-anchor="middle" class="t-green">OpenRouter</text>
+        <text x="535" y="138" text-anchor="middle" font-size="11">{state,action,tip,knowledge}</text>
+        <rect x="465" y="175" width="140" height="55" rx="12" fill="#101810" stroke="#1f2e1f"/>
+        <text x="535" y="198" text-anchor="middle" class="t-green">Telegram bot</text>
+        <text x="535" y="215" text-anchor="middle" font-size="11">getUpdates loop</text>
+        <rect x="645" y="80" width="120" height="90" rx="12" fill="#101810" stroke="#1f2e1f"/>
+        <text x="705" y="110" text-anchor="middle" class="t-green" font-weight="bold">Back</text>
+        <text x="705" y="130" text-anchor="middle" font-size="11">JSON card</text>
+        <text x="705" y="146" text-anchor="middle" font-size="11">rebuildPageContainer</text>
+        <line x1="175" y1="125" x2="231" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#am)"/>
+        <line x1="405" y1="105" x2="461" y2="50" stroke="#4ade80" stroke-width="2" marker-end="url(#am)"/>
+        <line x1="405" y1="125" x2="461" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#am)"/>
+        <line x1="405" y1="155" x2="461" y2="200" stroke="#4ade80" stroke-width="2" marker-end="url(#am)"/>
+        <line x1="605" y1="125" x2="641" y2="125" stroke="#4ade80" stroke-width="2" marker-end="url(#am)"/>
+      </g>
+    </svg>
+  </div>
+
+  <h2>Where Everything Lives</h2>
+  <table>
+    <tr><th>Path</th><th>Job</th><th>Key symbols</th></tr>
+    <tr><td><code>glasses/src/main.ts</code></td><td>Whole glasses app: state machine (idle/listening/interpreting/card/error), mic capture, fetch, page render</td><td><code>handleTap()</code>, <code>stopCaptureAndInterpret()</code>, <code>pageWith()</code></td></tr>
+    <tr><td><code>glasses/app.json</code></td><td>Manifest: g2-microphone permission + backend network whitelist (LAN IPs)</td><td><code>permissions</code></td></tr>
+    <tr><td><code>backend/server.js</code></td><td>Express routes; owns secrets; starts Telegram poller</td><td><code>POST /api/interpret</code>, <code>POST /api/pair</code></td></tr>
+    <tr><td><code>backend/stt.js</code></td><td>PCM s16le 16 kHz → WAV header wrap → Whisper multipart</td><td><code>pcmToWav()</code>, <code>transcribe()</code></td></tr>
+    <tr><td><code>backend/interpret.js</code></td><td>Strict-JSON prompt, regex extraction, safe fallback card; chat voice</td><td><code>interpret()</code>, <code>FALLBACK</code></td></tr>
+    <tr><td><code>backend/telegram.js</code></td><td>Long-polling bot: /start codes, /briefing, replies; fire-and-forget push</td><td><code>pushInterpretation()</code>, <code>startPolling()</code></td></tr>
+    <tr><td><code>backend/pair.js</code></td><td>code → chatId in <code>data/pairs.json</code></td><td><code>savePair()</code>, <code>getChatIdByCode()</code></td></tr>
+    <tr><td><code>backend/public/login.html</code></td><td>Pairing-code form (outside WebView)</td><td>—</td></tr>
+    <tr><td><code>devpost/</code></td><td>scope · prd · spec · checklist (canonical plan)</td><td>—</td></tr>
+  </table>
+
+  <h2>Practice to Reuse: Trace One Action Through Every Layer</h2>
+  <div class="panel">
+    <p>When this build hit its biggest surprise — the SDK's real API (<code>EvenAppBridge</code> + <code>rebuildPageContainer</code>) differing from the researched summary — the fix came from reading the actual <code>.d.ts</code> and re-verifying types, not from trusting the summary. Same habit later: the pairing code staged in a <em>test process</em> wasn't visible to the <em>running server</em> because pending codes live in memory per-process. In both cases the question that unblocked things was: <strong>"which process holds this state, and what crosses between them?"</strong></p>
+    <p>Next time you build with an agent: before wiring a new integration, ask for the actual type definitions or a one-command probe against the real service — then make that probe the slice's verification.</p>
+  </div>
+
+  <h2>Run It</h2>
+  <pre># terminal 1                              # terminal 2
+cd backend                                cd glasses
+cp .env.example .env  # add real keys     npm install
+npm install && npm start  # :5175         npm run dev  # :5173
+
+# terminal 3
+npx @evenrealities/evenhub-simulator --url http://localhost:5173</pre>
+  <p style="color:var(--dim);font-size:.85rem">Map generated from source at commit <code>6d7d2ea</code> (slice 5). It's a snapshot — later commits can drift from it.</p>
+
+  <h2>To Change This, Start Here</h2>
+  <table>
+    <tr><th>If you want to…</th><th>Start at</th><th>What happens</th></tr>
+    <tr><td>Change the card's wording/layout</td><td><code>glasses/src/main.ts</code> → <code>renderCard()</code> and <code>FULL</code> geometry</td><td>Line content + text brightness (0–4) and container placement on the 576×288 display</td></tr>
+    <tr><td>Make interpretations sharper</td><td><code>backend/interpret.js</code> → <code>SYSTEM_PROMPT</code></td><td>The strict-JSON contract <code>{state, action, tip, knowledge}</code> and safety rules live here</td></tr>
+    <tr><td>Change what Telegram sends</td><td><code>backend/telegram.js</code> → <code>pushInterpretation()</code></td><td>Message formatting; skip-if-unpaired logic</td></tr>
+    <tr><td>Edit the daily briefing</td><td><code>backend/data/briefing.json</code></td><td>Curated lines served by <code>/briefing</code> — no code change needed</td></tr>
+    <tr><td>Use a different LLM</td><td><code>backend/.env</code> → <code>OPENROUTER_MODEL</code></td><td>Model slug only; prompt contract stays</td></tr>
+  </table>
+
+  <h2>Status &amp; What's Left</h2>
+  <div class="panel">
+    <ul>
+      <li>All 5 build slices committed; working tree clean.</li>
+      <li><strong>Waiting on you:</strong> add <code>backend/.env</code> (3 keys), then run the README curl to prove the live Whisper→LLM kernel.</li>
+      <li><strong>Waiting on you:</strong> simulator kick-the-tires (tap → speak → card → follow-up → <code>/briefing</code>), then record the ≤3-min demo per the README script.</li>
+      <li>Update <code>glasses/app.json</code> whitelist LAN IPs if your network changes.</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:2rem;color:var(--dim);font-size:.85rem">Generated from the finished code by 5-build. Canonical plan: devpost/.</p>
+</main>
+</body>
+</html>
