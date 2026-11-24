@@ -19,7 +19,7 @@ Build mode: fast
   Learner check: Run the curl command yourself and see the interpretation JSON in your terminal.
   Commit: `Backend: interpret endpoint (Whisper STT + OpenRouter strict JSON)`
 
-- [ ] **2. Pairing loop works: bot code → login page → pairs.json**
+- [x] **2. Pairing loop works: bot code → login page → pairs.json**
   Becomes usable: `/start` in the bot returns a pairing code; entering it at the login page stores the pairing and the bot confirms.
   Why now: Enables Telegram push before the glasses slice, so the full loop can be verified without glasses hardware.
   PRD ref: `prd.md > Pairing and access`
