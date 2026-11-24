@@ -49,7 +49,7 @@ Build mode: fast
   Learner check: Open the simulator, tap to talk, and see your own spoken description become a card on the green display.
   Commit: `Glasses app: idle, tap-to-talk PCM capture, interpretation card`
 
-- [ ] **5. Follow-up voice updates the card in place + full demo readiness**
+- [x] **5. Follow-up voice updates the card in place + full demo readiness**
   Becomes usable: A second spoken description updates the card with context from the first; README + demo script written; repo submission-ready.
   Why now: Completes the core journey loop and the submission requirements.
   PRD ref: `prd.md > Voice interpretation` (follow-up criterion), `What We're Building` (README)
