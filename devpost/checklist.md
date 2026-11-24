@@ -29,7 +29,7 @@ Build mode: fast
   Learner check: Message your bot /start, enter the code on the login page, and see the bot confirm the pairing.
   Commit: `Pairing loop: bot codes, login page, pairs.json`
 
-- [ ] **3. Telegram push + /briefing + chat replies**
+- [x] **3. Telegram push + /briefing + chat replies**
   Becomes usable: After an interpretation, the paired Telegram chat receives tip + knowledge card; /briefing returns the curated briefing; chat replies get LLM answers.
   Why now: Completes the Telegram side of the core journey while the backend is still the only surface needed.
   PRD ref: `prd.md > Telegram companion bot`
