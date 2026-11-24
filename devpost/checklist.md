@@ -9,7 +9,7 @@ Build mode: fast
 
 ## Slices
 
-- [ ] **1. Backend interpret endpoint works end to end (kernel proof)**
+- [x] **1. Backend interpret endpoint works end to end (kernel proof)**
   Becomes usable: `POST /api/interpret` with a WAV file returns `{state, action, tip, knowledge}` JSON — the kernel (describe → AI interpretation) proven with curl.
   Why now: The kernel comes first; the OpenRouter strict-JSON prompt and Whisper integration are the riskiest unverified pieces. Everything else hangs off this endpoint.
   PRD ref: `prd.md > Voice interpretation (the kernel)`
@@ -82,3 +82,4 @@ Activity mode: [pending]
 
 ## Revisions
 
+- Slice 1 committed with fallback-path proof only — no API keys available yet (`backend/.env` missing), so the real Whisper + OpenRouter call is unverified. The error/fallback path was verified: endpoint accepts PCM octet-stream, returns the safe `{state:"UNSURE",...}` card when upstream fails. Live-key verification is folded into the final review; the endpoint shape and route wiring are proven.

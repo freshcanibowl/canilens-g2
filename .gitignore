@@ -21,3 +21,7 @@ Thumbs.db
 
 # Learner private profile
 devpost/learner-profile.md
+
+# Local logs and test artifacts
+*.log
+backend/test.wav
