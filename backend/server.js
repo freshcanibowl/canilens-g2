@@ -6,15 +6,17 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
-const { transcribe } = require("./stt");
+const { transcribe, transcribeWav } = require("./stt");
 const { interpret, FALLBACK } = require("./interpret");
 const { pushInterpretation, startPolling, handlePairConfirm, pendingCodes } = require("./telegram");
-const { savePair, getChatIdByCode, isValidCode } = require("./pair");
+const { getChatIdByCode, isValidCode } = require("./pair");
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 app.use(express.raw({ type: "application/octet-stream", limit: "25mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+// Spec component list names GET /login; static serves login.html.
+app.get("/login", (_req, res) => res.sendFile(path.join(__dirname, "public", "login.html")));
 
 // Fallback card used whenever something upstream fails.
 function fallbackCard() {
@@ -32,62 +34,42 @@ app.post("/api/interpret", async (req, res) => {
     : null;
 
   try {
-    let pcm;
-    if (req.is("application/octet-stream")) {
-      pcm = req.body;
-    } else if (req.is("multipart/form-data") && req.query.wav === "1") {
-      // curl convenience: curl -F "audio=@test.wav" "...?wav=1" sends a WAV; skip stt wrap
-      pcm = null;
-    } else {
-      return res.status(400).json({ error: "send PCM as application/octet-stream" });
+    // Raw PCM (from the glasses) or a pre-wrapped WAV (from curl testing),
+    // both posted as application/octet-stream.
+    if (!req.is("application/octet-stream")) {
+      return res.status(400).json({ error: "send PCM or WAV as application/octet-stream" });
+    }
+    const audio = Buffer.isBuffer(req.body) ? req.body : null;
+    if (!audio || audio.length < 44) {
+      return res.status(400).json({ error: "empty audio body" });
     }
 
     let card;
     try {
-      let description;
-      if (pcm) {
-        description = await transcribe(pcm);
+      const isWav = audio.slice(0, 4).toString() === "RIFF";
+      const description = isWav ? await transcribeWav(audio) : await transcribe(audio);      if (!description) {
+        // Silent/empty input: same safe card as any upstream failure (spec.md > Important Failure Modes).
+        console.log("[interpret] empty transcription");
+        card = fallbackCard();
       } else {
-        // multipart WAV path: forward the raw WAV to Whisper directly
-        description = await transcribeWavDirect(req);
+        console.log(`[interpret] transcript: "${description}"`);
+        card = (await interpret(description, previous)) || fallbackCard();
       }
-      if (!description) {
-        return res.status(200).json({ error: "empty transcription" });
-      }
-      console.log(`[interpret] transcript: "${description}"`);
-      card = (await interpret(description, previous)) || fallbackCard();
     } catch (err) {
       console.error("[interpret] upstream failed:", err.message);
       card = fallbackCard();
     }
 
-    pushInterpretation(pairCode, card); // fire-and-forget
+    // PRD: STT/LLM failure -> fallback card but NO Telegram push (prd.md > States and Boundaries).
+    if (!card.fallback) {
+      pushInterpretation(pairCode, card); // fire-and-forget
+    }
     res.json(card);
   } catch (err) {
     console.error("[interpret] request error:", err.message);
     res.status(500).json(fallbackCard());
   }
 });
-
-// Multipart WAV: extract the "audio" file and send to Whisper as-is.
-async function transcribeWavDirect(req) {
-  const form = new FormData();
-  // express.raw doesn't parse multipart; use busboy-free approach via req body.
-  // For curl testing simplicity we accept the WAV via octet-stream too, so this
-  // branch handles a raw WAV buffer posted as octet-stream with ?wav=1.
-  const wav = Buffer.isBuffer(req.body) ? req.body : null;
-  if (!wav) throw new Error("no audio body");
-  form.append("file", new Blob([wav], { type: "audio/wav" }), "audio.wav");
-  form.append("model", "whisper-1");
-  const r = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-    body: form,
-  });
-  if (!r.ok) throw new Error(`Whisper ${r.status}`);
-  const data = await r.json();
-  return (data.text || "").trim();
-}
 
 // POST /api/pair  { code, chatId? }
 // Login page posts {code}; telegram.js already staged code->chatId in pendingCodes.
@@ -99,9 +81,9 @@ app.post("/api/pair", (req, res) => {
   if (chatId == null) {
     return res.status(404).json({ error: "unknown code — get one from the bot with /start" });
   }
-  savePair(code, chatId);
-  pendingCodes.delete(code);
-  handlePairConfirm(code, chatId).catch(() => {}); // best-effort bot confirmation
+  // Single confirm path (telegram.js): save, clear pending, message the chat.
+  handlePairConfirm(code, chatId).catch((err) =>
+    console.error("[pair] bot confirmation failed:", err.message));
   res.json({ ok: true, code });
 });
 

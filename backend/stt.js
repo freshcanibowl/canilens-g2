@@ -28,7 +28,11 @@ function pcmToWav(pcmBuffer) {
 }
 
 async function transcribe(pcmBuffer) {
-  const wav = pcmToWav(pcmBuffer);
+  return transcribeWav(pcmToWav(pcmBuffer));
+}
+
+// Shared Whisper call: accepts any WAV buffer (raw PCM gets wrapped by transcribe()).
+async function transcribeWav(wav) {
   const form = new FormData();
   form.append("file", new Blob([wav], { type: "audio/wav" }), "audio.wav");
   form.append("model", "whisper-1");
@@ -46,4 +50,4 @@ async function transcribe(pcmBuffer) {
   return (data.text || "").trim();
 }
 
-module.exports = { transcribe, pcmToWav };
+module.exports = { transcribe, transcribeWav, pcmToWav };

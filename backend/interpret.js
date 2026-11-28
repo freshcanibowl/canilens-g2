@@ -40,11 +40,8 @@ function sanitize(obj) {
   };
 }
 
-async function interpret(description, previous) {
-  const userContent = previous && previous.state
-    ? `Previous interpretation: ${JSON.stringify({ state: previous.state, action: previous.action })}\nOwner follow-up: ${description}`
-    : description;
-
+// One shared OpenRouter call for both interpretation and chat replies.
+async function openrouterChat(messages, { temperature = 0.4, maxTokens = 300 } = {}) {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -53,12 +50,9 @@ async function interpret(description, previous) {
     },
     body: JSON.stringify({
       model: process.env.OPENROUTER_MODEL || "meta-llama/llama-3.1-8b-instruct:free",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: userContent },
-      ],
-      temperature: 0.4,
-      max_tokens: 300,
+      messages,
+      temperature,
+      max_tokens: maxTokens,
     }),
   });
   if (!res.ok) {
@@ -66,30 +60,33 @@ async function interpret(description, previous) {
     throw new Error(`OpenRouter ${res.status}: ${body.slice(0, 200)}`);
   }
   const data = await res.json();
-  const text = data.choices?.[0]?.message?.content || "";
+  return data.choices?.[0]?.message?.content || "";
+}
+
+async function interpret(description, previous) {
+  const userContent = previous && previous.state
+    ? `Previous interpretation: ${JSON.stringify({ state: previous.state, action: previous.action })}\nOwner follow-up: ${description}`
+    : description;
+
+  const text = await openrouterChat(
+    [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: userContent },
+    ],
+    { temperature: 0.4, maxTokens: 300 }
+  );
   return sanitize(extractJson(text));
 }
 
 async function chatReply(text) {
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: process.env.OPENROUTER_MODEL || "meta-llama/llama-3.1-8b-instruct:free",
-      messages: [
-        { role: "system", content: "You are CaniLens, a friendly pet body-language interpreter on Telegram. Answer briefly (2-4 sentences), plain language, no medical or veterinary advice; recommend a vet when something sounds urgent." },
-        { role: "user", content: text },
-      ],
-      temperature: 0.5,
-      max_tokens: 200,
-    }),
-  });
-  if (!res.ok) throw new Error(`OpenRouter ${res.status}`);
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content?.trim() || null;
+  const reply = await openrouterChat(
+    [
+      { role: "system", content: "You are CaniLens, a friendly pet body-language interpreter on Telegram. Answer briefly (2-4 sentences), plain language, no medical or veterinary advice; recommend a vet when something sounds urgent." },
+      { role: "user", content: text },
+    ],
+    { temperature: 0.5, maxTokens: 200 }
+  );
+  return reply.trim() || null;
 }
 
 module.exports = { interpret, chatReply, FALLBACK };
