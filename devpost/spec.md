@@ -52,6 +52,8 @@ Keys needed (all server-side, in `.env`, never committed): `OPENAI_API_KEY` (Whi
 - **Backend:** `npm start` in `backend/` → Express on port 5175 serving `/api/*`, the login page, and polling Telegram.
 - **Try it:** start backend → start glasses dev server → open simulator → tap → speak → card appears; Telegram chat receives the tip. For the demo video, record the simulator + the Telegram chat side by side.
 - Submission needs: public GitHub repo + ≤3-min demo video. Deployment optional and not planned — local demo is sufficient.
+- **Published repository: https://github.com/freshcanibowl/canilens-g2** (public, branch `main`, full planning docs included; audited for secrets before push — `.env`, `pairs.json`, logs and test artifacts are gitignored and never committed).
+- Demo video: record the simulator + Telegram chat side by side per `README.md > Demo video script`; upload where reviewers can watch without authentication (YouTube unlisted or attached to the Devpost form).
 - Node.js 20+ required; three API keys in `backend/.env`.
 
 ## Look and Feel
